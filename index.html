@@ -160,6 +160,361 @@
 </section>
 
 
+<!-- ================= CUSTOMIZATION FORM ================= -->
+<section class="customization-section" id="customization">
+
+    <div class="customization-container">
+
+        <div class="customization-heading">
+            <span class="customization-tag">MAKE IT YOURS</span>
+
+            <h2>Customisation <span>Order</span></h2>
+
+            <p>
+                Choose your product, add your details and
+                create something special with SS PRINTING.
+            </p>
+        </div>
+
+        <form id="customizationForm" class="customization-form">
+
+            <div class="form-row">
+
+                <!-- Customer Name -->
+                <div class="form-group">
+                    <label for="customerName">Your Name *</label>
+                    <input
+                        type="text"
+                        id="customerName"
+                        placeholder="Enter your name"
+                        required
+                    >
+                </div>
+
+                <!-- Mobile Number -->
+                <div class="form-group">
+                    <label for="customerPhone">Mobile Number *</label>
+                    <input
+                        type="tel"
+                        id="customerPhone"
+                        placeholder="Enter mobile number"
+                        pattern="[0-9]{10}"
+                        maxlength="10"
+                        required
+                    >
+                </div>
+
+            </div>
+
+            <!-- Product Selection -->
+            <div class="form-group">
+                <label for="customProduct">Select Product *</label>
+
+                <select id="customProduct" required>
+                    <option value="">Choose your product</option>
+                    <option value="Customised Mug">Customised Mug</option>
+                    <option value="Customised Bottle">Customised Bottle</option>
+                    <option value="Customised T-Shirt">Customised T-Shirt</option>
+                    <option value="Customised Cushion">Customised Cushion</option>
+                    <option value="Customised Photo Frame">Customised Photo Frame</option>
+                    <option value="Other Customisation">Other</option>
+                </select>
+            </div>
+
+            <!-- Product Details -->
+            <div class="form-row">
+
+                <div class="form-group">
+                    <label for="productQuantity">Quantity *</label>
+                    <input
+                        type="number"
+                        id="productQuantity"
+                        min="1"
+                        value="1"
+                        required
+                    >
+                </div>
+
+                <div class="form-group">
+                    <label for="productColor">Preferred Colour</label>
+                    <input
+                        type="text"
+                        id="productColor"
+                        placeholder="e.g. Black, White, Gold"
+                    >
+                </div>
+
+            </div>
+
+            <!-- T-Shirt Size -->
+            <div class="form-group" id="shirtSizeGroup" hidden>
+                <label for="shirtSize">T-Shirt Size</label>
+
+                <select id="shirtSize">
+                    <option value="">Select size</option>
+                    <option value="S">Small (S)</option>
+                    <option value="M">Medium (M)</option>
+                    <option value="L">Large (L)</option>
+                    <option value="XL">Extra Large (XL)</option>
+                    <option value="XXL">Double XL (XXL)</option>
+                </select>
+            </div>
+
+            <!-- Customization Details -->
+            <div class="form-group">
+                <label for="customDetails">
+                    Customisation Details *
+                </label>
+
+                <textarea
+                    id="customDetails"
+                    rows="5"
+                    placeholder="Write your name, text, design idea, photo details or any special requirements..."
+                    required
+                ></textarea>
+            </div>
+
+            <!-- Image Upload -->
+            <div class="form-group">
+                <label for="customImage">
+                    Upload Photo / Logo / Design
+                </label>
+
+                <input
+                    type="file"
+                    id="customImage"
+                    accept="image/*,.pdf"
+                >
+
+                <small>
+                    You can send your design file on WhatsApp after submitting.
+                </small>
+            </div>
+
+            <!-- Submit Button -->
+            <button type="submit" class="customization-submit">
+                Send Enquiry on WhatsApp
+                <span>↗</span>
+            </button>
+
+            <p class="form-note">
+                Our team will contact you for pricing and order confirmation.
+            </p>
+
+        </form>
+
+    </div>
+
+</section>
+<!-- ================= END CUSTOMIZATION FORM ================= -->
+
+
+<!-- ==================================
+     SS PRINTING - CONTACT & REQUIREMENT
+=================================== -->
+
+<section class="ss-forms-section" id="ss-enquiry">
+
+  <div class="ss-section-heading">
+    <span>WE ARE HERE TO HELP</span>
+    <h2>Let's Work Together</h2>
+    <p>Have a printing requirement? Contact SS PRINTING today.</p>
+  </div>
+
+  <div class="ss-forms-container">
+
+    <!-- YOUR REQUIREMENT FORM -->
+
+    <div class="ss-form-card">
+
+      <div class="ss-form-heading">
+        <span class="ss-form-icon">✦</span>
+        <h3>Your Requirement</h3>
+        <p>Tell us about your customized printing order.</p>
+      </div>
+
+      <form id="ssRequirementForm">
+
+        <div class="ss-field">
+          <label for="ssReqName">Full Name *</label>
+          <input type="text" id="ssReqName"
+            placeholder="Enter your name" required>
+        </div>
+
+        <div class="ss-field">
+          <label for="ssReqPhone">Mobile Number *</label>
+          <input type="tel" id="ssReqPhone"
+            placeholder="10-digit mobile number"
+            pattern="[0-9]{10}" maxlength="10" required>
+        </div>
+
+        <div class="ss-field">
+          <label for="ssReqEmail">Email Address</label>
+          <input type="email" id="ssReqEmail"
+            placeholder="Enter your email">
+        </div>
+
+        <div class="ss-field">
+          <label for="ssReqProduct">Select Product *</label>
+
+          <select id="ssReqProduct" required>
+            <option value="">Choose your product</option>
+            <option>Customized Mug</option>
+            <option>Customized Bottle</option>
+            <option>Customized T-Shirt</option>
+            <option>Cushion Printing</option>
+            <option>Photo Frame</option>
+            <option>Visiting Card</option>
+            <option>Sticker Printing</option>
+            <option>Wedding Card</option>
+            <option>Flex & Banner</option>
+            <option>Bill Book</option>
+            <option>Other Printing Work</option>
+          </select>
+
+        </div>
+
+        <div class="ss-field">
+          <label for="ssReqQuantity">Quantity *</label>
+          <input type="number" id="ssReqQuantity"
+            min="1" placeholder="Enter quantity" required>
+        </div>
+
+        <div class="ss-field" id="ssShirtSizeField" hidden>
+          <label for="ssReqSize">T-Shirt Size *</label>
+          <select id="ssReqSize">
+            <option value="">Select size</option>
+            <option>S</option>
+            <option>M</option>
+            <option>L</option>
+            <option>XL</option>
+            <option>XXL</option>
+            <option>XXXL</option>
+          </select>
+        </div>
+
+        <div class="ss-field">
+          <label for="ssReqColor">Preferred Colour</label>
+          <input type="text" id="ssReqColor"
+            placeholder="Enter your preferred colour">
+        </div>
+
+        <div class="ss-field">
+          <label for="ssReqDetails">Customization Details *</label>
+          <textarea id="ssReqDetails"
+            rows="4"
+            placeholder="Describe your printing requirement..."
+            required></textarea>
+        </div>
+
+        <div class="ss-field">
+          <label for="ssReqFile">Upload Photo / Design</label>
+
+          <div class="ss-upload-box">
+            <span>☁</span>
+            <strong>Choose your design file</strong>
+            <small>JPG, PNG or PDF • Maximum 5 MB</small>
+
+            <input type="file" id="ssReqFile"
+              accept=".jpg,.jpeg,.png,.pdf">
+          </div>
+
+          <small id="ssFileName" class="ss-file-name">
+            No file selected
+          </small>
+        </div>
+
+        <button type="submit" class="ss-submit-btn">
+          Submit Requirement →
+        </button>
+
+        <p id="ssReqStatus" class="ss-form-status"
+          aria-live="polite"></p>
+
+      </form>
+
+    </div>
+
+
+    <!-- CONTACT US FORM -->
+
+    <div class="ss-form-card ss-contact-card">
+
+      <div class="ss-form-heading">
+        <span class="ss-form-icon">✉</span>
+        <h3>Contact Us</h3>
+        <p>Have a question? Send us a message.</p>
+      </div>
+
+      <form id="ssContactForm">
+
+        <div class="ss-field">
+          <label for="ssContactName">Your Name *</label>
+          <input type="text" id="ssContactName"
+            placeholder="Enter your name" required>
+        </div>
+
+        <div class="ss-field">
+          <label for="ssContactPhone">Mobile Number *</label>
+          <input type="tel" id="ssContactPhone"
+            placeholder="10-digit mobile number"
+            pattern="[0-9]{10}" maxlength="10" required>
+        </div>
+
+        <div class="ss-field">
+          <label for="ssContactEmail">Email Address</label>
+          <input type="email" id="ssContactEmail"
+            placeholder="Enter your email">
+        </div>
+
+        <div class="ss-field">
+          <label for="ssContactSubject">Subject</label>
+          <select id="ssContactSubject">
+            <option value="">Select subject</option>
+            <option>Printing Enquiry</option>
+            <option>Product Price</option>
+            <option>Order Status</option>
+            <option>Customization Enquiry</option>
+            <option>Other Query</option>
+          </select>
+        </div>
+
+        <div class="ss-field">
+          <label for="ssContactMessage">Your Message *</label>
+          <textarea id="ssContactMessage"
+            rows="5"
+            placeholder="Write your message here..."
+            required></textarea>
+        </div>
+
+        <button type="submit" class="ss-submit-btn">
+          Send Message →
+        </button>
+
+        <p id="ssContactStatus" class="ss-form-status"
+          aria-live="polite"></p>
+
+      </form>
+
+      <div class="ss-direct-contact">
+        <h4>Contact Directly</h4>
+        <a href="tel:+918796446612">☎ +91 879-644-6612</a>
+        <a href="https://wa.me/918796446612"
+          target="_blank" rel="noopener">WhatsApp Us</a>
+        <a href="mailto:shrishyam9944@gmail.com">
+          ✉ shrishyam9944@gmail.com
+        </a>
+        <p>Shop No. 209, Satyam Galleria P3,<br>
+          Greater Noida – 201310</p>
+      </div>
+
+    </div>
+
+  </div>
+
+</section>
+
+
 <section id="platforms">
   <div class="section-title">
     <h2>Connect With SS PRINTING</h2>
@@ -200,6 +555,8 @@
     Enquire on WhatsApp
   </a>
 </section>
+
+
 
 <section id="contact">
   <div class="section-title">
