@@ -4,9 +4,9 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="description" content="SS PRINTING - Visiting cards, bill books, stickers, banners and custom printing services.">
+<meta name="description" content="SS PRINTING - Visiting Cards, Bill Books, Stickers, Banners and Custom Printing Services.">
+<meta name="theme-color" content="#080808">
 <title>SS PRINTING | Your Ideas, Our Print</title>
-
 <link rel="stylesheet" href="css/style.css">
 </head>
 
@@ -19,544 +19,223 @@
   <nav>
     <a href="#home" onclick="showHome()">Home</a>
     <a href="#services" onclick="showHome()">Our Services</a>
+    <a href="#selling-products" onclick="showHome()">Products</a>
+    <a href="#customization" onclick="showHome()">Custom Order</a>
     <a href="#platforms" onclick="showHome()">Platforms</a>
     <a href="#contact" onclick="showHome()">Contact</a>
   </nav>
-  
 </header>
-<p id="notes"><marquee>Note: ✨ Welcome to SS PRINTING! Our website is currently in its preview phase. Our official website is coming soon. Stay tuned! — <b>Team SS PRINTING</b></marquee></p>
+
+<div class="notice">
+  ✨ Welcome to SS PRINTING! Our website is currently in its preview phase. Our official website is coming soon. Stay tuned!
+</div>
+
 <main>
+
 <section class="hero" id="home">
-  
+  <span class="gold-tag">WELCOME TO SS PRINTING</span>
   <h1>Your Ideas,<br><span>Our Print.</span></h1>
-  <p>
-    Professional printing solutions for your business.
-    Explore our work samples, choose a category and contact SS PRINTING directly.
-  </p>
+  <p>Professional printing solutions for your business. Explore our work samples, choose a category and contact SS PRINTING directly.</p>
   <a href="#services" class="btn">Explore Our Work</a>
-  <a href="#contact" class="btn btn-outline">Contact Us</a>
+  <a href="#contact" class="btn outline">Contact Us</a>
 </section>
 
 <section class="services" id="services">
   <div class="section-title">
+    <span class="gold-tag">WHAT WE OFFER</span>
     <h2>Our Printing Services</h2>
-    <p>Click any category to view its design samples.</p>
+    <p>Click any category to view our design samples.</p>
   </div>
-
   <div class="grid" id="serviceGrid"></div>
 </section>
 
 <section id="galleryPage">
   <div class="gallery-top">
-    <button class="view-btn" onclick="showHome()">← Back to Services</button>
+    <button class="btn" onclick="showHome()">← Back to Services</button>
   </div>
   <div class="section-title">
     <h2 id="galleryTitle">Our Work</h2>
     <p id="galleryDescription">Explore our printing samples.</p>
   </div>
   <div class="grid" id="sampleGrid"></div>
-  <div style="text-align:center; margin-top:30px;">
-    <a id="galleryEnquiry" class="btn" href="#" target="_blank" rel="noopener">
-      Enquire About This Service
-    </a>
+  <div class="center">
+    <a id="galleryEnquiry" class="btn" href="#" target="_blank" rel="noopener">Enquire About This Service</a>
   </div>
 </section>
 
-
-<!-- OUR SELLING PRODUCTS SECTION -->
 <section class="selling-section" id="selling-products">
-    <div class="selling-container">
-
-        <div class="selling-heading">
-            <span class="selling-subtitle">OUR ACHIEVEMENTS</span>
-            <h2>Our Selling Products</h2>
-            <p>Our numbers reflect our creativity, quality and customer trust.</p>
-        </div>
-
-        <div class="selling-grid">
-
-            <!-- Visiting Cards -->
-            <div class="selling-card">
-                <div class="selling-icon">💳</div>
-                <h3>Visiting Cards</h3>
-                <div class="selling-count" data-target="70">0</div>
-                <p>Premium Business Cards</p>
-            </div>
-
-            <!-- Sticker Printing -->
-            <div class="selling-card">
-                <div class="selling-icon">🏷️</div>
-                <h3>Sticker Printing</h3>
-                <div class="selling-count" data-target="500">0</div>
-                <p>Creative Custom Stickers</p>
-            </div>
-
-            <!-- Wedding Cards -->
-            <!-- <div class="selling-card">
-                <div class="selling-icon">💌</div>
-                <h3>Wedding Cards</h3>
-                <div class="selling-count" data-target="10">0</div>
-                <p>Beautiful Invitation Cards</p>
-            </div> -->
-
-            <!-- Bill Books -->
-            <div class="selling-card">
-                <div class="selling-icon">📒</div>
-                <h3>Bill Books</h3>
-                <div class="selling-count" data-target="50">0</div>
-                <p>Professional Bill Books</p>
-            </div>
-
-            <!-- Flex & Banners -->
-            <div class="selling-card">
-                <div class="selling-icon">🖼️</div>
-                <h3>Flex & Banners</h3>
-                <div class="selling-count" data-target="50">0</div>
-                <p>Advertising & Promotional Prints</p>
-            </div>
-
-            <!-- Letterheads -->
-            <div class="selling-card">
-                <div class="selling-icon">✉️</div>
-                <h3>Letterheads</h3>
-                <div class="selling-count" data-target="30">0</div>
-                <p>Branded Office Stationery</p>
-            </div>
-
-            <!-- Mug Printing -->
-            <div class="selling-card">
-                <div class="selling-icon">☕</div>
-                <h3>Mug Printing</h3>
-                <div class="selling-count" data-target="20">0</div>
-                <p>Customized Printed Mugs</p>
-            </div>
-
-            <!-- T-shirt Printing -->
-            <div class="selling-card">
-                <div class="selling-icon">👕</div>
-                <h3>T-Shirt Printing</h3>
-                <div class="selling-count" data-target="10">0</div>
-                <p>Custom T-Shirt Designs</p>
-            </div>
-
-            <!-- Photo Frame -->
-            <div class="selling-card">
-                <div class="selling-icon">🖼️</div>
-                <h3>Photo Frames</h3>
-                <div class="selling-count" data-target="15">0</div>
-                <p>Personalized Photo Frames</p>
-            </div>
-
-            <!-- Acrylic Sheet -->
-            <div class="selling-card">
-                <div class="selling-icon">🪟</div>
-                <h3>Acrylic Sheets</h3>
-                <div class="selling-count" data-target="5">0</div>
-                <p>Premium Acrylic Designs</p>
-            </div>
-
-        </div>
-    </div>
+  <div class="section-title">
+    <span class="gold-tag">OUR ACHIEVEMENTS</span>
+    <h2>Our Selling Products</h2>
+    <p>Our numbers reflect our creativity, quality and customer trust.</p>
+  </div>
+  <div class="selling-grid">
+    <div class="selling-card"><div class="selling-icon">💳</div><h3>Visiting Cards</h3><div class="selling-count" data-target="70">0</div><p>Premium Business Cards</p></div>
+    <div class="selling-card"><div class="selling-icon">🏷️</div><h3>Sticker Printing</h3><div class="selling-count" data-target="500">0</div><p>Creative Custom Stickers</p></div>
+    <div class="selling-card"><div class="selling-icon">📒</div><h3>Bill Books</h3><div class="selling-count" data-target="50">0</div><p>Professional Bill Books</p></div>
+    <div class="selling-card"><div class="selling-icon">🖼️</div><h3>Flex & Banners</h3><div class="selling-count" data-target="50">0</div><p>Advertising Prints</p></div>
+    <div class="selling-card"><div class="selling-icon">✉️</div><h3>Letterheads</h3><div class="selling-count" data-target="30">0</div><p>Office Stationery</p></div>
+    <div class="selling-card"><div class="selling-icon">☕</div><h3>Mug Printing</h3><div class="selling-count" data-target="20">0</div><p>Customized Mugs</p></div>
+    <div class="selling-card"><div class="selling-icon">👕</div><h3>T-Shirt Printing</h3><div class="selling-count" data-target="10">0</div><p>Custom T-Shirts</p></div>
+    <div class="selling-card"><div class="selling-icon">🖼️</div><h3>Photo Frames</h3><div class="selling-count" data-target="15">0</div><p>Personalized Frames</p></div>
+    <div class="selling-card"><div class="selling-icon">🪟</div><h3>Acrylic Sheets</h3><div class="selling-count" data-target="5">0</div><p>Premium Acrylic Designs</p></div>
+  </div>
 </section>
 
+<section id="customization">
+  <div class="section-title">
+    <span class="gold-tag">MAKE IT YOURS</span>
+    <h2>Customization <span>Order</span></h2>
+    <p>Choose your product and create something special with SS PRINTING.</p>
+  </div>
 
-<!-- ================= CUSTOMIZATION FORM ================= -->
-<section class="customization-section" id="customization">
-
-    <div class="customization-container">
-
-        <div class="customization-heading">
-            <span class="customization-tag">MAKE IT YOURS</span>
-
-            <h2>Customisation <span>Order</span></h2>
-
-            <p>
-                Choose your product, add your details and
-                create something special with SS PRINTING.
-            </p>
-        </div>
-
-        <form id="customizationForm" class="customization-form">
-
-            <div class="form-row">
-
-                <!-- Customer Name -->
-                <div class="form-group">
-                    <label for="customerName">Your Name *</label>
-                    <input
-                        type="text"
-                        id="customerName"
-                        placeholder="Enter your name"
-                        required
-                    >
-                </div>
-
-                <!-- Mobile Number -->
-                <div class="form-group">
-                    <label for="customerPhone">Mobile Number *</label>
-                    <input
-                        type="tel"
-                        id="customerPhone"
-                        placeholder="Enter mobile number"
-                        pattern="[0-9]{10}"
-                        maxlength="10"
-                        required
-                    >
-                </div>
-
-            </div>
-
-            <!-- Product Selection -->
-            <div class="form-group">
-                <label for="customProduct">Select Product *</label>
-
-                <select id="customProduct" required>
-                    <option value="">Choose your product</option>
-                    <option value="Customised Mug">Customised Mug</option>
-                    <option value="Customised Bottle">Customised Bottle</option>
-                    <option value="Customised T-Shirt">Customised T-Shirt</option>
-                    <option value="Customised Cushion">Customised Cushion</option>
-                    <option value="Customised Photo Frame">Customised Photo Frame</option>
-                    <option value="Other Customisation">Other</option>
-                </select>
-            </div>
-
-            <!-- Product Details -->
-            <div class="form-row">
-
-                <div class="form-group">
-                    <label for="productQuantity">Quantity *</label>
-                    <input
-                        type="number"
-                        id="productQuantity"
-                        min="1"
-                        value="1"
-                        required
-                    >
-                </div>
-
-                <div class="form-group">
-                    <label for="productColor">Preferred Colour</label>
-                    <input
-                        type="text"
-                        id="productColor"
-                        placeholder="e.g. Black, White, Gold"
-                    >
-                </div>
-
-            </div>
-
-            <!-- T-Shirt Size -->
-            <div class="form-group" id="shirtSizeGroup" hidden>
-                <label for="shirtSize">T-Shirt Size</label>
-
-                <select id="shirtSize">
-                    <option value="">Select size</option>
-                    <option value="S">Small (S)</option>
-                    <option value="M">Medium (M)</option>
-                    <option value="L">Large (L)</option>
-                    <option value="XL">Extra Large (XL)</option>
-                    <option value="XXL">Double XL (XXL)</option>
-                </select>
-            </div>
-
-            <!-- Customization Details -->
-            <div class="form-group">
-                <label for="customDetails">
-                    Customisation Details *
-                </label>
-
-                <textarea
-                    id="customDetails"
-                    rows="5"
-                    placeholder="Write your name, text, design idea, photo details or any special requirements..."
-                    required
-                ></textarea>
-            </div>
-
-            <!-- Image Upload -->
-            <div class="form-group">
-                <label for="customImage">
-                    Upload Photo / Logo / Design
-                </label>
-
-                <input
-                    type="file"
-                    id="customImage"
-                    accept="image/*,.pdf"
-                >
-
-                <small>
-                    You can send your design file on WhatsApp after submitting.
-                </small>
-            </div>
-
-            <!-- Submit Button -->
-            <button type="submit" class="customization-submit">
-                Send Enquiry on WhatsApp
-                <span>↗</span>
-            </button>
-
-            <p class="form-note">
-                Our team will contact you for pricing and order confirmation.
-            </p>
-
-        </form>
-
+  <form id="customizationForm" class="form-card">
+    <div class="form-row">
+      <div class="form-group">
+        <label for="customerName">Your Name *</label>
+        <input id="customerName" name="name" required placeholder="Enter your name">
+      </div>
+      <div class="form-group">
+        <label for="customerPhone">Mobile Number *</label>
+        <input id="customerPhone" name="phone" type="tel" pattern="[0-9]{10}" maxlength="10" required placeholder="10-digit mobile number">
+      </div>
     </div>
-
+    <div class="form-group">
+      <label for="customerEmail">Email Address</label>
+      <input id="customerEmail" name="email" type="email" placeholder="Enter your email">
+    </div>
+    <div class="form-group">
+      <label for="customProduct">Select Product *</label>
+      <select id="customProduct" name="product" required>
+        <option value="">Choose your product</option>
+        <option>Customised Mug</option>
+        <option>Customised Bottle</option>
+        <option>Customised T-Shirt</option>
+        <option>Customised Cushion</option>
+        <option>Customised Photo Frame</option>
+        <option>Other Customisation</option>
+      </select>
+    </div>
+    <div class="form-row">
+      <div class="form-group">
+        <label for="productQuantity">Quantity *</label>
+        <input id="productQuantity" name="quantity" type="number" min="1" value="1" required>
+      </div>
+      <div class="form-group">
+        <label for="productColor">Preferred Colour</label>
+        <input id="productColor" name="color" placeholder="Black, White, Gold">
+      </div>
+    </div>
+    <div class="form-group" id="shirtSizeGroup" hidden>
+      <label for="shirtSize">T-Shirt Size *</label>
+      <select id="shirtSize" name="size">
+        <option value="">Select size</option>
+        <option>S</option><option>M</option><option>L</option>
+        <option>XL</option><option>XXL</option><option>XXXL</option>
+      </select>
+    </div>
+    <div class="form-group">
+      <label for="customDetails">Customization Details *</label>
+      <textarea id="customDetails" name="details" rows="5" required placeholder="Write your design idea or special requirements..."></textarea>
+    </div>
+    <div class="form-group">
+      <label for="customImage">Upload Photo / Logo / Design</label>
+      <input id="customImage" name="file" type="file" accept="image/*,.pdf">
+      <small>JPG, PNG or PDF. Maximum 5 MB.</small>
+    </div>
+    <button class="submit-btn" type="submit">Send Enquiry on WhatsApp ↗</button>
+    <p class="form-status" id="customStatus" aria-live="polite"></p>
+  </form>
 </section>
-<!-- ================= END CUSTOMIZATION FORM ================= -->
 
-
-<!-- ==================================
-     SS PRINTING - CONTACT & REQUIREMENT
-=================================== -->
-
-<section class="ss-forms-section" id="ss-enquiry">
-
-  <div class="ss-section-heading">
-    <span>WE ARE HERE TO HELP</span>
+<section id="ss-enquiry">
+  <div class="section-title">
+    <span class="gold-tag">WE ARE HERE TO HELP</span>
     <h2>Let's Work Together</h2>
     <p>Have a printing requirement? Contact SS PRINTING today.</p>
   </div>
 
-  <div class="ss-forms-container">
-
-    <!-- YOUR REQUIREMENT FORM -->
-
-    <div class="ss-form-card">
-
-      <div class="ss-form-heading">
-        <span class="ss-form-icon">✦</span>
-        <h3>Your Requirement</h3>
-        <p>Tell us about your customized printing order.</p>
-      </div>
-
+  <div class="forms-grid">
+    <div class="form-card">
+      <h3>Your Requirement</h3>
+      <p class="muted">Tell us about your printing order.</p>
       <form id="ssRequirementForm">
-
-        <div class="ss-field">
-          <label for="ssReqName">Full Name *</label>
-          <input type="text" id="ssReqName"
-            placeholder="Enter your name" required>
-        </div>
-
-        <div class="ss-field">
-          <label for="ssReqPhone">Mobile Number *</label>
-          <input type="tel" id="ssReqPhone"
-            placeholder="10-digit mobile number"
-            pattern="[0-9]{10}" maxlength="10" required>
-        </div>
-
-        <div class="ss-field">
-          <label for="ssReqEmail">Email Address</label>
-          <input type="email" id="ssReqEmail"
-            placeholder="Enter your email">
-        </div>
-
-        <div class="ss-field">
+        <div class="form-group"><label for="ssReqName">Full Name *</label><input id="ssReqName" required placeholder="Your name"></div>
+        <div class="form-group"><label for="ssReqPhone">Mobile Number *</label><input id="ssReqPhone" type="tel" pattern="[0-9]{10}" maxlength="10" required placeholder="10-digit mobile number"></div>
+        <div class="form-group"><label for="ssReqEmail">Email Address</label><input id="ssReqEmail" type="email" placeholder="Your email"></div>
+        <div class="form-group">
           <label for="ssReqProduct">Select Product *</label>
-
           <select id="ssReqProduct" required>
-            <option value="">Choose your product</option>
-            <option>Customized Mug</option>
-            <option>Customized Bottle</option>
-            <option>Customized T-Shirt</option>
-            <option>Cushion Printing</option>
-            <option>Photo Frame</option>
-            <option>Visiting Card</option>
-            <option>Sticker Printing</option>
-            <option>Wedding Card</option>
-            <option>Flex & Banner</option>
-            <option>Bill Book</option>
-            <option>Other Printing Work</option>
+            <option value="">Choose product</option>
+            <option>Visiting Card</option><option>Sticker Printing</option>
+            <option>Wedding Card</option><option>Flex & Banner</option>
+            <option>Bill Book</option><option>Letterhead</option>
+            <option>Customized Mug</option><option>Customized Bottle</option>
+            <option>Customized T-Shirt</option><option>Cushion Printing</option>
+            <option>Photo Frame</option><option>Other Printing Work</option>
           </select>
-
         </div>
-
-        <div class="ss-field">
-          <label for="ssReqQuantity">Quantity *</label>
-          <input type="number" id="ssReqQuantity"
-            min="1" placeholder="Enter quantity" required>
-        </div>
-
-        <div class="ss-field" id="ssShirtSizeField" hidden>
+        <div class="form-group"><label for="ssReqQuantity">Quantity *</label><input id="ssReqQuantity" type="number" min="1" required placeholder="Enter quantity"></div>
+        <div class="form-group" id="ssShirtSizeField" hidden>
           <label for="ssReqSize">T-Shirt Size *</label>
-          <select id="ssReqSize">
-            <option value="">Select size</option>
-            <option>S</option>
-            <option>M</option>
-            <option>L</option>
-            <option>XL</option>
-            <option>XXL</option>
-            <option>XXXL</option>
-          </select>
+          <select id="ssReqSize"><option value="">Select size</option><option>S</option><option>M</option><option>L</option><option>XL</option><option>XXL</option><option>XXXL</option></select>
         </div>
-
-        <div class="ss-field">
-          <label for="ssReqColor">Preferred Colour</label>
-          <input type="text" id="ssReqColor"
-            placeholder="Enter your preferred colour">
-        </div>
-
-        <div class="ss-field">
-          <label for="ssReqDetails">Customization Details *</label>
-          <textarea id="ssReqDetails"
-            rows="4"
-            placeholder="Describe your printing requirement..."
-            required></textarea>
-        </div>
-
-        <div class="ss-field">
-          <label for="ssReqFile">Upload Photo / Design</label>
-
-          <div class="ss-upload-box">
-            <span>☁</span>
-            <strong>Choose your design file</strong>
-            <small>JPG, PNG or PDF • Maximum 5 MB</small>
-
-            <input type="file" id="ssReqFile"
-              accept=".jpg,.jpeg,.png,.pdf">
-          </div>
-
-          <small id="ssFileName" class="ss-file-name">
-            No file selected
-          </small>
-        </div>
-
-        <button type="submit" class="ss-submit-btn">
-          Submit Requirement →
-        </button>
-
-        <p id="ssReqStatus" class="ss-form-status"
-          aria-live="polite"></p>
-
+        <div class="form-group"><label for="ssReqColor">Preferred Colour</label><input id="ssReqColor" placeholder="Preferred colour"></div>
+        <div class="form-group"><label for="ssReqDetails">Requirement Details *</label><textarea id="ssReqDetails" rows="4" required placeholder="Describe your requirement..."></textarea></div>
+        <div class="form-group"><label for="ssReqFile">Upload Photo / Design</label><input id="ssReqFile" type="file" accept=".jpg,.jpeg,.png,.pdf"><small id="ssFileName">No file selected. Maximum 5 MB.</small></div>
+        <button class="submit-btn" type="submit">Submit Requirement →</button>
+        <p class="form-status" id="ssReqStatus" aria-live="polite"></p>
       </form>
-
     </div>
 
-
-    <!-- CONTACT US FORM -->
-
-    <div class="ss-form-card ss-contact-card">
-
-      <div class="ss-form-heading">
-        <span class="ss-form-icon">✉</span>
-        <h3>Contact Us</h3>
-        <p>Have a question? Send us a message.</p>
-      </div>
-
+    <div class="form-card">
+      <h3>Contact Us</h3>
+      <p class="muted">Have a question? Send us a message.</p>
       <form id="ssContactForm">
-
-        <div class="ss-field">
-          <label for="ssContactName">Your Name *</label>
-          <input type="text" id="ssContactName"
-            placeholder="Enter your name" required>
-        </div>
-
-        <div class="ss-field">
-          <label for="ssContactPhone">Mobile Number *</label>
-          <input type="tel" id="ssContactPhone"
-            placeholder="10-digit mobile number"
-            pattern="[0-9]{10}" maxlength="10" required>
-        </div>
-
-        <div class="ss-field">
-          <label for="ssContactEmail">Email Address</label>
-          <input type="email" id="ssContactEmail"
-            placeholder="Enter your email">
-        </div>
-
-        <div class="ss-field">
+        <div class="form-group"><label for="ssContactName">Your Name *</label><input id="ssContactName" required placeholder="Your name"></div>
+        <div class="form-group"><label for="ssContactPhone">Mobile Number *</label><input id="ssContactPhone" type="tel" pattern="[0-9]{10}" maxlength="10" required placeholder="10-digit mobile number"></div>
+        <div class="form-group"><label for="ssContactEmail">Email Address</label><input id="ssContactEmail" type="email" placeholder="Your email"></div>
+        <div class="form-group">
           <label for="ssContactSubject">Subject</label>
           <select id="ssContactSubject">
             <option value="">Select subject</option>
-            <option>Printing Enquiry</option>
-            <option>Product Price</option>
-            <option>Order Status</option>
-            <option>Customization Enquiry</option>
-            <option>Other Query</option>
+            <option>Printing Enquiry</option><option>Product Price</option>
+            <option>Order Status</option><option>Customization Enquiry</option><option>Other Query</option>
           </select>
         </div>
-
-        <div class="ss-field">
-          <label for="ssContactMessage">Your Message *</label>
-          <textarea id="ssContactMessage"
-            rows="5"
-            placeholder="Write your message here..."
-            required></textarea>
-        </div>
-
-        <button type="submit" class="ss-submit-btn">
-          Send Message →
-        </button>
-
-        <p id="ssContactStatus" class="ss-form-status"
-          aria-live="polite"></p>
-
+        <div class="form-group"><label for="ssContactMessage">Your Message *</label><textarea id="ssContactMessage" rows="5" required placeholder="Write your message..."></textarea></div>
+        <button class="submit-btn" type="submit">Send Message →</button>
+        <p class="form-status" id="ssContactStatus" aria-live="polite"></p>
       </form>
-
-      <div class="ss-direct-contact">
+      <div class="direct-contact">
         <h4>Contact Directly</h4>
-        <a href="tel:+918796446612">☎ +91 879-644-6612</a>
-        <a href="https://wa.me/918796446612"
-          target="_blank" rel="noopener">WhatsApp Us</a>
-        <a href="mailto:shrishyam9944@gmail.com">
-          ✉ shrishyam9944@gmail.com
-        </a>
-        <p>Shop No. 209, Satyam Galleria P3,<br>
-          Greater Noida – 201310</p>
+        <a href="tel:+918796446612">☎ +91 8796446612</a>
+        <a href="https://wa.me/918796446612" target="_blank" rel="noopener">WhatsApp Us</a>
+        <a href="mailto:shrishyam9944@gmail.com">✉ shrishyam9944@gmail.com</a>
+        <p>Shop No. 209, Satyam Galleria P3,<br>Greater Noida – 201310</p>
       </div>
-
     </div>
-
   </div>
-
 </section>
-
 
 <section id="platforms">
   <div class="section-title">
     <h2>Connect With SS PRINTING</h2>
-    <p>Visit our social platforms and contact us from one place.</p>
+    <p>Visit our social platforms.</p>
   </div>
   <div class="grid">
-    <div class="card service-card">
-      <div class="service-icon">📸</div>
-      <h3>Instagram</h3>
-      <p>View our designs and project updates.</p>
-      <a class="view-btn" href="https://www.instagram.com/printing.ss/?hl=en" target="_blank" rel="noopener">Visit Instagram →</a>
-    </div>
-    <div class="card service-card">
-      <div class="service-icon">📘</div>
-      <h3>Facebook</h3>
-      <p>Explore business news and promotions.</p>
-      <a class="view-btn" href="https://www.facebook.com/" target="_blank" rel="noopener">Visit Facebook →</a>
-    </div>
-    <div class="card service-card">
-      <div class="service-icon">▶️</div>
-      <h3>YouTube</h3>
-      <p>Watch printing videos and demonstrations.</p>
-      <a class="view-btn" href="https://www.youtube.com/" target="_blank" rel="noopener">Visit YouTube →</a>
-    </div>
-    <div class="card service-card">
-      <div class="service-icon">📍</div>
-      <h3>Google Maps</h3>
-      <p>Find our business location.</p>
-      <a class="view-btn" href="https://www.google.com/maps/search/?api=1&query=SS+PRINTING+Satyam+Galleria+P4+Greater+Noida" target="_blank" rel="noopener">Find Us →</a>
-    </div>
+    <article class="card service-card"><div class="service-icon">📸</div><h3>Instagram</h3><p>View our designs and updates.</p><a class="view-btn" href="https://www.instagram.com/printing.ss/?hl=en" target="_blank" rel="noopener">Visit Instagram →</a></article>
+    <article class="card service-card"><div class="service-icon">📘</div><h3>Facebook</h3><p>Explore our promotions.</p><a class="view-btn" href="https://www.facebook.com/" target="_blank" rel="noopener">Visit Facebook →</a></article>
+    <article class="card service-card"><div class="service-icon">▶️</div><h3>YouTube</h3><p>Watch printing videos.</p><a class="view-btn" href="https://www.youtube.com/" target="_blank" rel="noopener">Visit YouTube →</a></article>
+    <article class="card service-card"><div class="service-icon">📍</div><h3>Google Maps</h3><p>Find our business location.</p><a class="view-btn" href="https://www.google.com/maps/search/?api=1&query=SS+PRINTING+Satyam+Galleria+P4+Greater+Noida" target="_blank" rel="noopener">Find Us →</a></article>
   </div>
 </section>
 
 <section class="cta">
   <h2>Need Printing for Your Business?</h2>
-  <p>Send your requirements to SS PRINTING on WhatsApp for an enquiry.</p>
-  <a class="btn" href="https://wa.me/918796446612?text=Hello%20SS%20PRINTING%2C%20I%20want%20to%20enquire%20about%20printing." target="_blank" rel="noopener">
-    Enquire on WhatsApp
-  </a>
+  <p>Send your requirements to SS PRINTING on WhatsApp.</p>
+  <a class="btn" href="https://wa.me/918796446612?text=Hello%20SS%20PRINTING%2C%20I%20want%20to%20enquire%20about%20printing." target="_blank" rel="noopener">Enquire on WhatsApp</a>
 </section>
-
-
 
 <section id="contact">
   <div class="section-title">
@@ -572,10 +251,11 @@
     <a class="btn" href="https://www.google.com/maps/search/?api=1&query=SS+PRINTING+Satyam+Galleria+P4+Greater+Noida" target="_blank" rel="noopener">Open Maps</a>
   </div>
 </section>
+
 </main>
 
 <div id="preview" role="dialog" aria-modal="true" aria-label="Image preview" onclick="closePreview()">
-  <button id="previewClose" onclick="closePreview()" aria-label="Close preview">×</button>
+  <button id="previewClose" aria-label="Close preview">×</button>
   <img id="previewImage" src="" alt="Sample preview">
 </div>
 
@@ -584,11 +264,8 @@
   <p>Your Ideas, Our Print.</p>
 </footer>
 
-<a class="whatsapp-float" href="https://wa.me/918796446612" target="_blank" rel="noopener">
-  WhatsApp
-</a>
+<a class="whatsapp-float" href="https://wa.me/918796446612" target="_blank" rel="noopener">WhatsApp</a>
 
 <script src="js/script.js" defer></script>
-
 </body>
 </html>

@@ -1,1159 +1,179 @@
 
-/* =========================================
-   SS PRINTING - PREMIUM BLACK & GOLD THEME
-========================================= */
-
-/* 1. GLOBAL SETTINGS */
 :root {
-    --black: #080808;
-    --dark: #111111;
-    --dark2: #191919;
-    --dark3: #222222;
-    --gold: #d4af37;
-    --gold2: #f5d76e;
-    --white: #ffffff;
-    --text: #eeeeee;
-    --muted: #aaaaaa;
-    --border: rgba(212, 175, 55, 0.25);
-}
-
-* {
-    margin: 0;
-    padding: 0;
-    box-sizing: border-box;
-}
-
-html {
-    scroll-behavior: smooth;
-}
-
-body {
-    font-family: Arial, sans-serif;
-    background: var(--black);
-    color: var(--text);
-    line-height: 1.6;
-}
-
-a {
-    text-decoration: none;
-}
-
-button {
-    font-family: inherit;
-    cursor: pointer;
-}
-
-/* 2. HEADER / NAVBAR */
-header {
-    background: var(--black);
-    color: var(--white);
-    padding: 15px 7%;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    flex-wrap: wrap;
-    gap: 15px;
-    border-bottom: 1px solid var(--border);
-}
-
-.logo {
-    font-size: 25px;
-    font-weight: 900;
-    letter-spacing: 1px;
-    color: var(--white);
-}
-
-.logo span {
-    color: var(--gold);
-}
-
-nav {
-    display: flex;
-    gap: 18px;
-    flex-wrap: wrap;
-}
-
-nav a {
-    color: var(--white);
-    font-size: 14px;
-    transition: 0.3s;
-}
-
-nav a:hover {
-    color: var(--gold);
-}
-
-/* 3. HERO SECTION */
-.hero {
-    background: linear-gradient(125deg, #080808, #202020);
-    padding: 85px 7%;
-    text-align: center;
-    color: var(--white);
-}
-
-.hero h1 {
-    font-size: clamp(34px, 5vw, 58px);
-    line-height: 1.15;
-}
-
-.hero h1 span {
-    color: var(--gold);
-}
-
-.hero p {
-    max-width: 690px;
-    margin: 20px auto;
-    color: var(--muted);
-}
-
-/* 4. BUTTON DESIGN */
-.btn {
-    display: inline-block;
-    padding: 12px 21px;
-    margin: 5px;
-    background: linear-gradient(135deg, var(--gold), var(--gold2));
-    color: #080808;
-    font-weight: bold;
-    border: none;
-    border-radius: 7px;
-    transition: 0.3s;
-}
-
-.btn:hover {
-    transform: translateY(-3px);
-    box-shadow: 0 5px 20px rgba(212, 175, 55, 0.25);
-}
-
-.btn-outline {
-    border: 1px solid var(--gold);
-    background: transparent;
-    color: var(--gold);
-}
-
-.btn-outline:hover {
-    background: var(--gold);
-    color: var(--black);
-}
-
-.view-btn {
-    display: inline-block;
-    background: var(--gold);
-    color: var(--black);
-    padding: 10px 16px;
-    border-radius: 6px;
-    border: none;
-    font-size: 14px;
-    font-weight: bold;
-    transition: 0.3s;
-}
-
-.view-btn:hover {
-    background: var(--gold2);
-    transform: translateY(-2px);
-}
-
-/* 5. COMMON SECTION SETTINGS */
-section {
-    padding: 60px 7%;
-}
-
-.section-title {
-    text-align: center;
-    margin-bottom: 32px;
-}
-
-.section-title h2 {
-    font-size: clamp(25px, 3vw, 34px);
-    color: var(--white);
-}
-
-.section-title h2 span {
-    color: var(--gold);
-}
-
-.section-title p {
-    color: var(--muted);
-    margin-top: 7px;
-}
-
-/* 6. GRID / CARD SETTINGS */
-.grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-    gap: 22px;
-}
-
-.card {
-    background: var(--dark2);
-    border: 1px solid var(--border);
-    border-radius: 13px;
-    overflow: hidden;
-    box-shadow: 0 5px 22px #00000050;
-    transition: transform 0.3s;
-}
-
-.card:hover {
-    transform: translateY(-5px);
-    border-color: var(--gold);
-}
-
-.service-card {
-    padding: 25px 20px;
-    text-align: center;
-    border-top: 4px solid var(--gold);
-}
-
-.service-icon {
-    font-size: 38px;
-    margin-bottom: 10px;
-}
-
-.card h3 {
-    color: var(--gold);
-    margin-bottom: 8px;
-}
-
-.card p {
-    color: var(--muted);
-    font-size: 14px;
-    margin-bottom: 15px;
-}
-
-/* 7. GALLERY PAGE */
-#galleryPage {
-    display: none;
-    min-height: 65vh;
-    background: var(--black);
-}
-
-.gallery-top {
-    margin-bottom: 25px;
-}
-
-.sample-card {
-    background: var(--dark2);
-    border: 1px solid var(--border);
-    border-radius: 12px;
-    overflow: hidden;
-    box-shadow: 0 5px 20px #00000050;
-}
-
-.sample-card img {
-    width: 100%;
-    aspect-ratio: 4 / 3;
-    object-fit: cover;
-    display: block;
-    cursor: zoom-in;
-    background: var(--dark3);
-}
-
-.sample-info {
-    padding: 16px;
-}
-
-.sample-info h3 {
-    color: var(--gold);
-    margin-bottom: 12px;
-}
-
-.sample-info .view-btn {
-    margin-top: 4px;
-}
-
-/* 8. IMAGE PREVIEW / ZOOM */
-#preview {
-    display: none;
-    position: fixed;
-    inset: 0;
-    background: #000000ed;
-    z-index: 100;
-    align-items: center;
-    justify-content: center;
-    padding: 20px;
-}
-
-#preview img {
-    max-width: 95%;
-    max-height: 85vh;
-    object-fit: contain;
-    border-radius: 8px;
-}
-
-#previewClose {
-    position: absolute;
-    right: 22px;
-    top: 15px;
-    background: var(--gold);
-    color: var(--black);
-    border: none;
-    border-radius: 50%;
-    width: 42px;
-    height: 42px;
-    font-size: 25px;
-    cursor: pointer;
-}
-
-/* 9. SERVICES SECTION */
-.services {
-    background: var(--dark);
-}
-
-/* 10. CALL TO ACTION */
-.cta {
-    background: linear-gradient(120deg, #111111, #242018);
-    color: var(--white);
-    text-align: center;
-    border-top: 1px solid var(--border);
-    border-bottom: 1px solid var(--border);
-}
-
-.cta h2 {
-    font-size: 30px;
-    color: var(--gold);
-}
-
-.cta p {
-    margin: 12px auto 20px;
-    color: var(--muted);
-    max-width: 650px;
-}
-
-/* 11. CONTACT SECTION */
-.contact-box {
-    max-width: 720px;
-    margin: auto;
-    background: var(--dark2);
-    padding: 28px;
-    border-radius: 14px;
-    border: 1px solid var(--border);
-    box-shadow: 0 5px 22px #00000050;
-}
-
-.contact-box p {
-    margin: 10px 0;
-    overflow-wrap: anywhere;
-    color: var(--text);
-}
-
-.contact-box a:not(.btn) {
-    color: var(--gold);
-}
-
-.contact-box a:hover {
-    color: var(--gold2);
-}
-
-/* 12. FOOTER */
-footer {
-    background: #050505;
-    color: var(--muted);
-    text-align: center;
-    padding: 23px;
-    font-size: 13px;
-    border-top: 1px solid var(--border);
-}
-
-/* 13. FLOATING WHATSAPP BUTTON */
-.whatsapp-float {
-    position: fixed;
-    right: 18px;
-    bottom: 18px;
-    background: #20bd63;
-    color: white;
-    padding: 13px 18px;
-    border-radius: 50px;
-    font-weight: bold;
-    box-shadow: 0 4px 15px #00000070;
-    z-index: 50;
-}
-
-/* 14. EMPTY MESSAGE */
-.empty-message {
-    text-align: center;
-    padding: 30px;
-    color: var(--muted);
-}
-
-/* 15. NOTES TEXT */
-#notes {
-    color: #ff7777;
-    font-style: italic;
-}
-
-/* 16. SELLING PRODUCTS SECTION */
-.selling-section {
-    width: 100%;
-    padding: 75px 20px;
-    background: var(--black);
-    font-family: Arial, sans-serif;
-}
-
-.selling-container {
-    max-width: 1250px;
-    margin: auto;
-}
-
-.selling-heading {
-    text-align: center;
-    margin-bottom: 45px;
-}
-
-.selling-subtitle {
-    color: var(--gold);
-    font-size: 13px;
-    font-weight: 700;
-    letter-spacing: 3px;
-}
-
-.selling-heading h2 {
-    color: var(--white);
-    font-size: 36px;
-    margin: 12px 0;
-    font-weight: 700;
-}
-
-.selling-heading p {
-    color: var(--muted);
-    font-size: 15px;
-}
-
-.selling-grid {
-    display: grid;
-    grid-template-columns: repeat(4, 1fr);
-    gap: 25px;
-}
-
-.selling-card {
-    background: var(--dark2);
-    padding: 30px 18px;
-    text-align: center;
-    border-radius: 14px;
-    border: 1px solid var(--border);
-    border-top: 4px solid var(--gold);
-    box-shadow: 0 8px 25px #00000050;
-    transition: all 0.35s ease;
-}
-
-.selling-card:hover {
-    transform: translateY(-9px);
-    box-shadow: 0 15px 35px #00000080;
-    border-color: var(--gold);
-}
-
-.selling-icon {
-    font-size: 38px;
-    margin-bottom: 15px;
-}
-
-.selling-card h3 {
-    color: var(--gold);
-    font-size: 18px;
-    margin: 10px 0 15px;
-}
-
-.selling-count {
-    color: var(--white);
-    font-size: 42px;
-    font-weight: 800;
-    margin: 10px 0;
-    line-height: 1.2;
-}
-
-.selling-count::after {
-    content: "+";
-    color: var(--gold);
-    font-size: 30px;
-    margin-left: 3px;
-}
-
-.selling-card p {
-    color: var(--muted);
-    font-size: 13px;
-    line-height: 1.6;
-    margin: 10px 0 0;
-}
-
-/* 17. FORM COMMON SETTINGS */
-.customization-section {
-    padding: 80px 20px;
-    background: var(--black);
-    font-family: Arial, sans-serif;
-}
-
-.customization-container {
-    max-width: 850px;
-    margin: auto;
-}
-
-.customization-heading {
-    text-align: center;
-    margin-bottom: 35px;
-}
-
-.customization-tag {
-    display: inline-block;
-    color: var(--gold);
-    font-size: 13px;
-    font-weight: 700;
-    letter-spacing: 2px;
-    margin-bottom: 12px;
-}
-
-.customization-heading h2 {
-    font-size: 36px;
-    color: var(--white);
-    margin: 0 0 15px;
-}
-
-.customization-heading h2 span {
-    color: var(--gold);
-}
-
-.customization-heading p {
-    color: var(--muted);
-    font-size: 15px;
-    line-height: 1.7;
-}
-
-.customization-form {
-    background: var(--dark2);
-    padding: 35px;
-    border-radius: 15px;
-    border: 1px solid var(--border);
-    border-top: 5px solid var(--gold);
-    box-shadow: 0 10px 35px #00000070;
-}
-
-.form-row {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 20px;
-}
-
-.form-group {
-    margin-bottom: 22px;
-}
-
-.form-group label {
-    display: block;
-    color: var(--gold);
-    font-size: 14px;
-    font-weight: 600;
-    margin-bottom: 9px;
-}
-
-.form-group input,
-.form-group select,
-.form-group textarea {
-    width: 100%;
-    padding: 14px 15px;
-    border: 1px solid #444444;
-    border-radius: 8px;
-    background: #101010;
-    color: var(--white);
-    font-size: 14px;
-    font-family: inherit;
-    outline: none;
-    transition: 0.3s ease;
-}
-
-.form-group input:focus,
-.form-group select:focus,
-.form-group textarea:focus {
-    border-color: var(--gold);
-    background: #181818;
-    box-shadow: 0 0 0 3px rgba(212, 175, 55, 0.15);
-}
-
-.form-group input::placeholder,
-.form-group textarea::placeholder {
-    color: #888888;
-}
-
-.form-group select option {
-    background: #151515;
-    color: var(--white);
-}
-
-.form-group textarea {
-    resize: vertical;
-    min-height: 120px;
-}
-
-.form-group input[type="file"] {
-    padding: 12px;
-    cursor: pointer;
-}
-
-.form-group small {
-    display: block;
-    color: var(--muted);
-    font-size: 12px;
-    margin-top: 8px;
-    line-height: 1.5;
-}
-
-.customization-submit {
-    width: 100%;
-    padding: 16px 20px;
-    border: none;
-    border-radius: 8px;
-    background: linear-gradient(135deg, var(--gold), var(--gold2));
-    color: var(--black);
-    font-size: 15px;
-    font-weight: 700;
-    cursor: pointer;
-    transition: 0.3s ease;
-}
-
-.customization-submit span {
-    margin-left: 8px;
-    font-size: 18px;
-}
-
-.customization-submit:hover {
-    transform: translateY(-2px);
-    box-shadow: 0 8px 20px rgba(212, 175, 55, 0.2);
-}
-
-.form-note {
-    text-align: center;
-    color: var(--muted);
-    font-size: 12px;
-    margin-top: 18px;
-    line-height: 1.5;
-}
-
-/* 18. NEW REQUIREMENT & CONTACT FORMS */
-.ss-form-section {
-    background: var(--black);
-    color: var(--white);
-    padding: 75px 20px;
-}
-
-.ss-form-container {
-    max-width: 900px;
-    margin: auto;
-}
-
-.ss-form-heading {
-    text-align: center;
-    margin-bottom: 35px;
-}
-
-.ss-form-heading h2 {
-    color: var(--white);
-    font-size: clamp(27px, 4vw, 38px);
-    margin-bottom: 10px;
-}
-
-.ss-form-heading h2 span {
-    color: var(--gold);
-}
-
-.ss-form-heading p {
-    color: var(--muted);
-}
-
-.ss-form-card {
-    background: var(--dark2);
-    border: 1px solid var(--border);
-    border-top: 4px solid var(--gold);
-    border-radius: 15px;
-    padding: 32px;
-    box-shadow: 0 10px 35px #00000060;
-}
-
-.ss-form-grid {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 20px;
-}
-
-.ss-form-group {
-    margin-bottom: 20px;
-}
-
-.ss-form-group label {
-    display: block;
-    color: var(--gold);
-    font-weight: 600;
-    font-size: 14px;
-    margin-bottom: 8px;
-}
-
-.ss-form-group input,
-.ss-form-group select,
-.ss-form-group textarea {
-    width: 100%;
-    padding: 14px;
-    border: 1px solid #444;
-    border-radius: 8px;
-    background: #101010;
-    color: var(--white);
-    font: inherit;
-    outline: none;
-    transition: 0.3s;
-}
-
-.ss-form-group input:focus,
-.ss-form-group select:focus,
-.ss-form-group textarea:focus {
-    border-color: var(--gold);
-    box-shadow: 0 0 0 3px rgba(212,175,55,.15);
-}
-
-.ss-form-group input::placeholder,
-.ss-form-group textarea::placeholder {
-    color: #888;
-}
-
-.ss-form-group select option {
-    background: #151515;
-    color: white;
-}
-
-.ss-form-group textarea {
-    min-height: 120px;
-    resize: vertical;
-}
-
-.ss-form-group small {
-    display: block;
-    color: var(--muted);
-    font-size: 12px;
-    margin-top: 7px;
-}
-
-.ss-form-submit {
-    width: 100%;
-    padding: 15px;
-    border: none;
-    border-radius: 8px;
-    background: linear-gradient(135deg, var(--gold), var(--gold2));
-    color: var(--black);
-    font-size: 15px;
-    font-weight: 700;
-    transition: 0.3s;
-}
-
-.ss-form-submit:hover {
-    transform: translateY(-2px);
-    box-shadow: 0 8px 20px rgba(212,175,55,.2);
-}
-
-.ss-form-status {
-    color: var(--gold);
-    text-align: center;
-    margin-top: 15px;
-    font-size: 13px;
-}
-
-.ss-contact-details {
-    margin-top: 25px;
-    padding: 20px;
-    background: #151515;
-    border: 1px solid var(--border);
-    border-radius: 10px;
-}
-
-.ss-contact-details p {
-    color: var(--text);
-    margin: 8px 0;
-    overflow-wrap: anywhere;
-}
-
-.ss-contact-details a {
-    color: var(--gold);
-}
-
-/* 19. GENERAL FORM HELPERS */
-input,
-select,
-textarea {
-    color-scheme: dark;
-}
-
-::selection {
-    background: var(--gold);
-    color: var(--black);
-}
-
-/* 20. TABLET RESPONSIVE */
-@media (max-width: 992px) {
-    .selling-grid {
-        grid-template-columns: repeat(3, 1fr);
-    }
-}
-
-/* 21. MOBILE RESPONSIVE */
-@media (max-width: 600px) {
-    header {
-        justify-content: center;
-        text-align: center;
-    }
-
-    nav {
-        justify-content: center;
-        gap: 13px;
-    }
-
-    .hero {
-        padding: 60px 6%;
-    }
-
-    section {
-        padding: 45px 6%;
-    }
-
-    .grid {
-        grid-template-columns: repeat(auto-fit, minmax(155px, 1fr));
-        gap: 13px;
-    }
-
-    .service-card {
-        padding: 20px 12px;
-    }
-
-    .selling-section {
-        padding: 50px 15px;
-    }
-
-    .selling-heading h2 {
-        font-size: 27px;
-    }
-
-    .selling-grid {
-        grid-template-columns: repeat(2, 1fr);
-        gap: 14px;
-    }
-
-    .selling-card {
-        padding: 23px 10px;
-    }
-
-    .selling-card h3 {
-        font-size: 15px;
-    }
-
-    .selling-count {
-        font-size: 32px;
-    }
-
-    .selling-count::after {
-        font-size: 23px;
-    }
-
-    .selling-icon {
-        font-size: 32px;
-    }
-
-    .selling-card p {
-        font-size: 12px;
-    }
-
-    .customization-section {
-        padding: 50px 15px;
-    }
-
-    .customization-heading h2 {
-        font-size: 28px;
-    }
-
-    .customization-form {
-        padding: 22px 18px;
-    }
-
-    .form-row {
-        grid-template-columns: 1fr;
-        gap: 0;
-    }
-
-    .ss-form-section {
-        padding: 50px 15px;
-    }
-
-    .ss-form-card {
-        padding: 22px 18px;
-    }
-
-    .ss-form-grid {
-        grid-template-columns: 1fr;
-        gap: 0;
-    }
-}
-
-/* 22. SMALL SCREEN FIX */
-@media (max-width: 380px) {
-    .selling-grid {
-        grid-template-columns: 1fr;
-    }
-
-    .logo {
-        font-size: 22px;
-    }
-
-    .ss-form-card {
-        padding: 18px 14px;
-    }
-}
-
-/* ==================================
-   SS PRINTING - PREMIUM FORMS
-=================================== */
-
-.ss-forms-section {
-  background: #090909;
-  color: #ffffff;
-  padding: 85px 6%;
-}
-
-.ss-section-heading {
-  text-align: center;
-  max-width: 650px;
-  margin: 0 auto 45px;
-}
-
-.ss-section-heading span {
-  color: #d5ad55;
-  font-size: 12px;
-  letter-spacing: 3px;
-  font-weight: 700;
-}
-
-.ss-section-heading h2 {
-  font-size: clamp(30px, 5vw, 44px);
-  margin: 12px 0;
-  background: linear-gradient(90deg, #fff, #d5ad55);
-  background-clip: text;
-  -webkit-background-clip: text;
-  color: transparent;
-}
-
-.ss-section-heading p {
-  color: #aaa;
-  line-height: 1.7;
-}
-
-.ss-forms-container {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 28px;
-  max-width: 1150px;
-  margin: auto;
-  align-items: start;
-}
-
-.ss-form-card {
-  background: linear-gradient(145deg, #181818, #101010);
-  border: 1px solid rgba(213, 173, 85, 0.35);
-  border-radius: 18px;
-  padding: 30px;
-  box-shadow: 0 15px 45px rgba(0, 0, 0, 0.3);
-}
-
-.ss-form-heading {
-  margin-bottom: 28px;
-}
-
-.ss-form-icon {
-  color: #d5ad55;
-  font-size: 27px;
-}
-
-.ss-form-heading h3 {
-  color: #e1bd70;
-  font-size: 25px;
-  margin: 10px 0;
-}
-
-.ss-form-heading p {
-  color: #aaa;
-  font-size: 14px;
-  line-height: 1.6;
-}
-
-.ss-field {
-  margin-bottom: 20px;
-}
-
-.ss-field label {
-  display: block;
-  color: #e8d7b2;
-  font-size: 13px;
-  font-weight: 600;
-  margin-bottom: 9px;
-}
-
-.ss-field input,
-.ss-field select,
-.ss-field textarea {
-  display: block;
-  width: 100%;
-  box-sizing: border-box;
-  background: #0b0b0b;
-  border: 1px solid #39332a;
-  border-radius: 9px;
-  padding: 13px 14px;
-  color: #fff;
-  font: inherit;
-  font-size: 14px;
-  outline: none;
-  transition: border-color 0.25s, box-shadow 0.25s;
-}
-
-.ss-field input:focus,
-.ss-field select:focus,
-.ss-field textarea:focus {
-  border-color: #d5ad55;
-  box-shadow: 0 0 0 3px rgba(213, 173, 85, 0.12);
-}
-
-.ss-field input::placeholder,
-.ss-field textarea::placeholder {
-  color: #777;
-}
-
-.ss-field select option {
-  background: #111;
-  color: #fff;
-}
-
-.ss-field textarea {
-  resize: vertical;
-  min-height: 110px;
-}
-
-.ss-upload-box {
-  border: 1px dashed #a8894a;
-  background: rgba(213, 173, 85, 0.05);
-  border-radius: 12px;
-  padding: 22px 15px;
-  text-align: center;
-  display: flex;
-  flex-direction: column;
-  gap: 8px;
-}
-
-.ss-upload-box span {
-  color: #d5ad55;
-  font-size: 32px;
-}
-
-.ss-upload-box strong {
-  color: #e5c47d;
-  font-size: 14px;
-}
-
-.ss-upload-box small {
-  color: #999;
-  font-size: 12px;
-}
-
-.ss-upload-box input {
-  border: none;
-  background: transparent;
-  padding: 10px 0 0;
-  max-width: 100%;
-}
-
-.ss-file-name {
-  display: block;
-  color: #b99b60;
-  margin-top: 9px;
-  font-size: 12px;
-  overflow-wrap: anywhere;
-}
-
-.ss-submit-btn {
-  width: 100%;
-  border: none;
-  border-radius: 9px;
-  padding: 15px 20px;
-  background: linear-gradient(100deg, #b68c3d, #f0d18a);
-  color: #17120a;
-  font-weight: 800;
-  font-size: 14px;
-  cursor: pointer;
-  transition: transform 0.25s, box-shadow 0.25s;
-}
-
-.ss-submit-btn:hover {
-  transform: translateY(-2px);
-  box-shadow: 0 8px 22px rgba(213, 173, 85, 0.22);
-}
-
-.ss-submit-btn:disabled {
-  opacity: 0.6;
-  cursor: not-allowed;
-  transform: none;
-}
-
-.ss-form-status {
-  font-size: 13px;
-  line-height: 1.6;
-  margin-top: 15px;
-  color: #e4c47c;
-}
-
-.ss-direct-contact {
-  border-top: 1px solid #39332a;
-  margin-top: 30px;
-  padding-top: 22px;
-  display: flex;
-  flex-direction: column;
-  gap: 12px;
-}
-
-.ss-direct-contact h4 {
-  color: #d5ad55;
-  margin: 0 0 5px;
-}
-
-.ss-direct-contact a {
-  color: #ddd;
-  text-decoration: none;
-  font-size: 14px;
-}
-
-.ss-direct-contact a:hover {
-  color: #e4c47c;
-}
-
-.ss-direct-contact p {
-  color: #999;
-  font-size: 13px;
-  line-height: 1.7;
-}
-
-.ss-field [hidden] {
-  display: none !important;
-}
-
-
-/* RESPONSIVE DESIGN */
-
-@media (max-width: 850px) {
-
-  .ss-forms-container {
-    grid-template-columns: 1fr;
-    max-width: 600px;
-  }
-
-}
-
-@media (max-width: 480px) {
-
-  .ss-forms-section {
-    padding: 60px 16px;
-  }
-
-  .ss-form-card {
-    padding: 22px 17px;
-  }
-
-  .ss-form-heading h3 {
-    font-size: 22px;
-  }
-
+  --black:#080808;
+  --dark:#111;
+  --dark2:#191919;
+  --gold:#d4af37;
+  --gold2:#f5d76e;
+  --white:#fff;
+  --text:#eee;
+  --muted:#aaa;
+  --border:rgba(212,175,55,.25);
+}
+
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:25px}
+body{font-family:Arial,sans-serif;background:var(--black);color:var(--text);line-height:1.6}
+a{text-decoration:none}
+button{font-family:inherit;cursor:pointer}
+section{padding:65px 7%}
+[hidden]{display:none!important}
+
+header{
+  position:sticky;top:0;z-index:90;
+  background:#080808;padding:15px 7%;
+  display:flex;justify-content:space-between;
+  align-items:center;flex-wrap:wrap;gap:15px;
+  border-bottom:1px solid var(--border)
+}
+.logo{font-size:25px;font-weight:900;letter-spacing:1px;color:white}
+.logo span{color:var(--gold)}
+nav{display:flex;gap:18px;flex-wrap:wrap}
+nav a{color:white;font-size:14px;transition:.3s}
+nav a:hover{color:var(--gold)}
+
+.notice{text-align:center;background:#19140a;color:var(--gold2);padding:10px;font-size:13px}
+
+.hero{
+  background:linear-gradient(125deg,#080808,#242019);
+  padding:100px 7%;text-align:center
+}
+.gold-tag{display:inline-block;color:var(--gold);font-size:12px;letter-spacing:3px;font-weight:bold}
+.hero h1{font-size:clamp(38px,6vw,65px);line-height:1.15;margin:15px 0}
+.hero h1 span{color:var(--gold)}
+.hero p{max-width:690px;margin:20px auto;color:var(--muted)}
+
+.btn,.view-btn,.submit-btn{
+  display:inline-block;border:0;border-radius:7px;
+  padding:12px 21px;background:linear-gradient(135deg,var(--gold),var(--gold2));
+  color:#080808;font-weight:bold;transition:.3s
+}
+.btn{margin:5px}
+.btn:hover,.view-btn:hover,.submit-btn:hover{transform:translateY(-3px);box-shadow:0 5px 20px #d4af3740}
+.btn.outline{border:1px solid var(--gold);background:transparent;color:var(--gold)}
+.btn.outline:hover{background:var(--gold);color:#080808}
+
+.section-title{text-align:center;margin-bottom:35px}
+.section-title h2{font-size:clamp(26px,4vw,38px);color:white;margin:8px 0}
+.section-title h2 span{color:var(--gold)}
+.section-title p,.muted{color:var(--muted);font-size:14px}
+
+.services{background:var(--dark)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:22px}
+.card,.selling-card,.form-card,.contact-box{
+  background:var(--dark2);border:1px solid var(--border);
+  border-radius:13px;box-shadow:0 5px 22px #0008
+}
+.service-card{padding:25px 20px;text-align:center;border-top:4px solid var(--gold);transition:.3s}
+.service-card:hover,.selling-card:hover{transform:translateY(-5px);border-color:var(--gold)}
+.service-icon{font-size:38px;margin-bottom:10px}
+.card h3,.selling-card h3{color:var(--gold);margin-bottom:8px}
+.card p{color:var(--muted);font-size:14px;margin-bottom:15px}
+.view-btn{padding:10px 16px;font-size:13px}
+
+#galleryPage{display:none;min-height:60vh;background:var(--black)}
+.gallery-top{margin-bottom:25px}
+.sample-card{background:var(--dark2);border:1px solid var(--border);border-radius:12px;overflow:hidden}
+.sample-card img{width:100%;aspect-ratio:4/3;object-fit:cover;display:block;cursor:zoom-in;background:#222}
+.sample-info{padding:16px}
+.sample-info h3{color:var(--gold);margin-bottom:12px}
+.empty-message{text-align:center;padding:30px;color:var(--muted)}
+.center{text-align:center;margin-top:30px}
+
+#preview{
+  display:none;position:fixed;inset:0;background:#000e;
+  z-index:200;align-items:center;justify-content:center;padding:20px
+}
+#preview img{max-width:95%;max-height:85vh;object-fit:contain;border-radius:8px}
+#previewClose{
+  position:absolute;right:22px;top:15px;background:var(--gold);
+  color:#000;border:0;border-radius:50%;width:42px;height:42px;font-size:25px
+}
+
+.selling-section{background:var(--black)}
+.selling-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:22px}
+.selling-card{
+  padding:28px 15px;text-align:center;border-top:4px solid var(--gold);transition:.3s
+}
+.selling-icon{font-size:36px;margin-bottom:12px}
+.selling-card h3{font-size:17px}
+.selling-count{font-size:40px;color:white;font-weight:800}
+.selling-count:after{content:"+";color:var(--gold);font-size:25px;margin-left:3px}
+.selling-card p{font-size:13px;color:var(--muted)}
+
+#customization,#ss-enquiry{background:linear-gradient(145deg,#090909,#15120b)}
+.form-card{max-width:850px;margin:auto;padding:32px;border-top:4px solid var(--gold)}
+.forms-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:25px;max-width:1150px;margin:auto;align-items:start}
+.forms-grid .form-card{width:100%;padding:28px}
+.form-card h3{font-size:24px;color:var(--gold);margin-bottom:5px}
+.form-card>.muted{margin-bottom:25px}
+.form-group{margin-bottom:19px}
+.form-group label{display:block;color:var(--gold);font-size:14px;font-weight:600;margin-bottom:8px}
+.form-group input,.form-group select,.form-group textarea{
+  width:100%;padding:13px 14px;border:1px solid #444;
+  border-radius:8px;background:#101010;color:white;
+  font:inherit;font-size:14px;outline:none;transition:.3s
+}
+.form-group input:focus,.form-group select:focus,.form-group textarea:focus{
+  border-color:var(--gold);box-shadow:0 0 0 3px #d4af3725
+}
+.form-group input::placeholder,.form-group textarea::placeholder{color:#888}
+.form-group select option{background:#151515}
+.form-group textarea{resize:vertical;min-height:110px}
+.form-group small{display:block;color:var(--muted);font-size:12px;margin-top:7px}
+.form-group input[type=file]{padding:10px}
+.submit-btn{width:100%;padding:15px;font-size:14px}
+.submit-btn:disabled{opacity:.6;cursor:not-allowed;transform:none}
+.form-status{font-size:13px;color:var(--gold2);margin-top:14px;line-height:1.6}
+.direct-contact{border-top:1px solid var(--border);margin-top:25px;padding-top:20px;display:flex;flex-direction:column;gap:12px}
+.direct-contact h4{color:var(--gold)}
+.direct-contact a{color:#ddd;font-size:14px}
+.direct-contact a:hover{color:var(--gold)}
+.direct-contact p{color:var(--muted);font-size:13px}
+
+.cta{
+  background:linear-gradient(120deg,#111,#292216);
+  text-align:center;border-block:1px solid var(--border)
+}
+.cta h2{font-size:30px;color:var(--gold)}
+.cta p{margin:12px auto 20px;color:var(--muted)}
+
+.contact-box{max-width:720px;margin:auto;padding:28px}
+.contact-box p{margin:10px 0;overflow-wrap:anywhere}
+.contact-box a:not(.btn){color:var(--gold)}
+
+footer{background:#050505;color:var(--muted);text-align:center;padding:23px;font-size:13px;border-top:1px solid var(--border)}
+.whatsapp-float{
+  position:fixed;right:18px;bottom:18px;background:#20bd63;
+  color:white;padding:13px 18px;border-radius:50px;
+  font-weight:bold;box-shadow:0 4px 15px #0008;z-index:80
+}
+
+::selection{background:var(--gold);color:black}
+input,select,textarea{color-scheme:dark}
+
+@media(max-width:992px){
+  .selling-grid{grid-template-columns:repeat(3,1fr)}
+}
+@media(max-width:850px){
+  .forms-grid{grid-template-columns:1fr;max-width:600px}
+}
+@media(max-width:600px){
+  header{justify-content:center;text-align:center}
+  nav{justify-content:center;gap:12px}
+  nav a{font-size:13px}
+  .hero{padding:65px 6%}
+  section{padding:48px 6%}
+  .grid{grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:13px}
+  .service-card{padding:20px 12px}
+  .selling-grid{grid-template-columns:repeat(2,1fr);gap:13px}
+  .selling-card{padding:22px 9px}
+  .selling-card h3{font-size:14px}
+  .selling-count{font-size:32px}
+  .selling-icon{font-size:30px}
+  .form-card,.forms-grid .form-card{padding:22px 17px}
+}
+@media(max-width:380px){
+  .selling-grid{grid-template-columns:1fr}
+  .logo{font-size:22px}
 }
