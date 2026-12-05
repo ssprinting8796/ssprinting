@@ -242,12 +242,19 @@ function setupCounters(){
   counters.forEach(el=>observer.observe(el));
 }
 
+/* FILE UPLOAD SETTINGS
+   Change MAX_FILES to increase/decrease the number of allowed uploads.
+   Each file can be up to MAX_FILE_SIZE_MB.
+*/
+const MAX_FILES = 5;             // <-- CHANGE THIS NUMBER (e.g. 3, 5, 10)
+const MAX_FILE_SIZE_MB = 5;      // Maximum size of each file
+
 /* FILE TO BASE64 */
 function readFile(file){
   return new Promise((resolve,reject)=>{
     const reader=new FileReader();
     reader.onload=()=>resolve(reader.result.split(",")[1]);
-    reader.onerror=()=>reject(new Error("File reading failed."));
+    reader.onerror=()=>reject(new Error("File reading failed: "+file.name));
     reader.readAsDataURL(file);
   });
 }
@@ -265,11 +272,11 @@ async function sendToGoogle(payload){
     body:JSON.stringify(payload)
   });
 
-  /* no-cors response is opaque: successful sheet saving
-     cannot be confirmed by the browser. Verify in your Sheet. */
+  /* no-cors response is opaque. Check your Google Sheet and Drive
+     to confirm that the submission was received and saved. */
 }
 
-/* COMMON FORM SUBMISSION */
+/* COMMON FORM SUBMISSION - DATABASE ONLY (NO AUTO WHATSAPP) */
 async function handleForm(form,options){
   form.addEventListener("submit",async event=>{
     event.preventDefault();
@@ -286,33 +293,47 @@ async function handleForm(form,options){
       return;
     }
 
-    const file=options.file?$(options.file).files[0]:null;
+    const selectedFiles = options.file
+      ? Array.from($(options.file).files || [])
+      : [];
 
-    if(file && file.size>5*1024*1024){
-      status.textContent="File size must be less than 5 MB.";
+    if(selectedFiles.length > MAX_FILES){
+      status.textContent=`You can upload a maximum of ${MAX_FILES} files.`;
+      return;
+    }
+
+    const maxBytes = MAX_FILE_SIZE_MB * 1024 * 1024;
+    const allowedFile = file =>
+      file.type.startsWith("image/") || file.type === "application/pdf";
+
+    for(const file of selectedFiles){
+      if(!allowedFile(file)){
+        status.textContent=`Unsupported file type: ${file.name}. Please select an image or PDF.`;
+        return;
+      }
+      if(file.size > maxBytes){
+        status.textContent=`${file.name} is larger than ${MAX_FILE_SIZE_MB} MB.`;
+        return;
+      }
+    }
+
+    const totalBytes = selectedFiles.reduce((sum,file)=>sum+file.size,0);
+    if(totalBytes > MAX_FILES * maxBytes){
+      status.textContent="The selected files are too large to upload together.";
       return;
     }
 
     const oldText=button.textContent;
-    const waWindow = options.openWhatsApp
-  ? window.open("about:blank", "_blank")
-  : null;
     button.disabled=true;
-    button.textContent="Submitting...";
+    button.textContent="Uploading...";
     status.textContent="";
 
     try{
-      let fileData=null;
-
-      if(file){
-        fileData={
-          name:file.name,
-          mimeType:file.type||"application/octet-stream",
-          base64:await readFile(file)
-        };
-      }
-
-      const extra=options.getExtra?options.getExtra():{};
+      const filesData = await Promise.all(selectedFiles.map(async file=>({
+        name:file.name,
+        mimeType:file.type || "application/octet-stream",
+        base64:await readFile(file)
+      })));
 
       const payload={
         name,
@@ -321,41 +342,26 @@ async function handleForm(form,options){
         service:options.service(),
         requirement:options.requirement(),
         quantity:options.quantity?options.quantity():"",
-        file:fileData,
+        files:filesData,
         source:options.source
       };
 
       await sendToGoogle(payload);
 
       status.textContent=
-        "Enquiry submission request sent. Please contact us on WhatsApp if you do not receive an acknowledgement.";
-
-      if(options.openWhatsApp){
-        if (waWindow && !waWindow.closed) {
-  waWindow.location.href =
-    whatsappLink(options.whatsappMessage(payload,extra));
-}
-      }
+        "Thank you! Your enquiry has been submitted successfully. Our team will review your request and get back to you shortly.";
 
       form.reset();
 
       if(options.afterReset)options.afterReset();
 
+    }catch(error){
+      console.error("SS PRINTING:",error);
+      status.textContent=error.message||"Unable to submit. Please try again.";
+    }finally{
+      button.disabled=false;
+      button.textContent=oldText;
     }
-catch(error){
-  console.error("SS PRINTING:",error);
-
-  if (waWindow && !waWindow.closed) {
-    waWindow.close();
-  }
-
-  status.textContent=error.message||"Unable to submit. Please try again.";
-
-}finally{
-  button.disabled=false;
-  button.textContent=oldText;
-}
-
   });
 }
 
@@ -389,22 +395,6 @@ function setupCustomization(){
       "Preferred Colour: "+$("productColor").value,
       "T-Shirt Size: "+size.value
     ].filter(Boolean).join("\n"),
-    getExtra:()=>({}),
-    openWhatsApp:true,
-    whatsappMessage:(p)=>`Hello SS PRINTING!
-
-Customization Enquiry
-
-Name: ${p.name}
-Mobile: ${p.phone}
-Email: ${p.email}
-Product: ${p.service}
-Quantity: ${p.quantity}
-
-Details:
-${p.requirement}
-
-Please share the price and order details.`
   });
 }
 
@@ -425,8 +415,10 @@ function setupRequirement(){
   update();
 
   $("ssReqFile").addEventListener("change",()=>{
-    const file=$("ssReqFile").files[0];
-    $("ssFileName").textContent=file?file.name:"No file selected. Maximum 5 MB.";
+    const files=Array.from($("ssReqFile").files || []);
+    $("ssFileName").textContent=files.length
+      ? `${files.length} file(s) selected: ${files.map(file=>file.name).join(", ")}`
+      : `No files selected. Maximum ${MAX_FILES} files, ${MAX_FILE_SIZE_MB} MB each.`;
   });
 
   handleForm($("ssRequirementForm"),{
@@ -445,23 +437,8 @@ function setupRequirement(){
     ].filter(Boolean).join("\n"),
     afterReset:()=>{
       update();
-      $("ssFileName").textContent="No file selected. Maximum 5 MB.";
-    },
-    openWhatsApp:true,
-    whatsappMessage:p=>`Hello SS PRINTING!
-
-Printing Requirement
-
-Name: ${p.name}
-Mobile: ${p.phone}
-Email: ${p.email}
-Product: ${p.service}
-Quantity: ${p.quantity}
-
-Details:
-${p.requirement}
-
-Please share your quotation.`
+      $("ssFileName").textContent=`No files selected. Maximum ${MAX_FILES} files, ${MAX_FILE_SIZE_MB} MB each.`;
+    }
   });
 }
 
@@ -476,19 +453,7 @@ function setupContact(){
     service:()=>"Contact Us",
     requirement:()=>"Subject: "+$("ssContactSubject").value+
       "\nMessage: "+$("ssContactMessage").value.trim(),
-    quantity:()=>"N/A",
-    openWhatsApp:true,
-    whatsappMessage:p=>`Hello SS PRINTING!
-
-Contact Enquiry
-
-Name: ${p.name}
-Mobile: ${p.phone}
-Email: ${p.email}
-
-${p.requirement}
-
-Please contact me.`
+    quantity:()=>"N/A"
   });
 }
 
@@ -531,12 +496,14 @@ document.addEventListener("contextmenu", function (e) {
 document.addEventListener("keydown", function (e) {
 
     // Disable Ctrl and Command shortcuts
+    
     if (
         (e.ctrlKey || e.metaKey) &&
         ["c", "u", "s", "a", "v", "x", "p"].includes(e.key.toLowerCase())
     ) {
         e.preventDefault();
         alert("This action is restricted on SS PRINTING Website!");
+
     }
 
     // Disable F12 and developer tool shortcuts

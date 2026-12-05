@@ -140,10 +140,10 @@
     </div>
     <div class="form-group">
       <label for="customImage">Upload Photo / Logo / Design</label>
-      <input id="customImage" name="file" type="file" accept="image/*,.pdf">
-      <small>JPG, PNG or PDF. Maximum 5 MB.</small>
+      <input id="customImage" name="files" type="file" accept="image/*,.pdf" multiple>
+      <small>Select up to 5 photos/files. JPG, PNG, WEBP or PDF. Maximum 5 MB per file.</small>
     </div>
-    <button class="submit-btn" type="submit">Send Enquiry on WhatsApp ↗</button>
+    <button class="submit-btn" type="submit">Submit Enquiry →</button>
     <p class="form-status" id="customStatus" aria-live="polite"></p>
   </form>
 </section>
@@ -182,7 +182,7 @@
         </div>
         <div class="form-group"><label for="ssReqColor">Preferred Colour</label><input id="ssReqColor" placeholder="Preferred colour"></div>
         <div class="form-group"><label for="ssReqDetails">Requirement Details *</label><textarea id="ssReqDetails" rows="4" required placeholder="Describe your requirement..."></textarea></div>
-        <div class="form-group"><label for="ssReqFile">Upload Photo / Design</label><input id="ssReqFile" type="file" accept=".jpg,.jpeg,.png,.pdf"><small id="ssFileName">No file selected. Maximum 5 MB.</small></div>
+        <div class="form-group"><label for="ssReqFile">Upload Photo / Design</label><input id="ssReqFile" type="file" accept="image/*,.pdf" multiple><small id="ssFileName">Select up to 5 files. Maximum 5 MB per file.</small></div>
         <button class="submit-btn" type="submit">Submit Requirement →</button>
         <p class="form-status" id="ssReqStatus" aria-live="polite"></p>
       </form>
@@ -261,7 +261,7 @@
 
 <footer>
   <p>© <span id="year"></span> SS PRINTING. All Rights Reserved.</p>
-  <p>Your Ideas, Our Print.</p>
+  <p>Your Ideas, Our Print.</p><br><p>DEVELOPED BY MS IMTEYAZ...♥</p>
 </footer>
 
 <a class="whatsapp-float" href="https://wa.me/918796446612" target="_blank" rel="noopener">WhatsApp</a>
